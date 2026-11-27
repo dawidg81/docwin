@@ -40,8 +40,8 @@ accent = "cyan"                 # text on primary-colored areas
 sidebar = "#ffd9e6"
 paper = "#fffafc"
 ink = "#1a1a2e"
-font_sans = "Verdana, Geneva, sans-serif"
-font_mono = '"Ubuntu Mono", ui-monospace, Consolas, monospace'
+font_sans = "DejaVu Sans, Verdana, Geneva, sans-serif"
+font_mono = 'Hack, "Ubuntu Mono", ui-monospace, Consolas, monospace'
 # stylesheet that provides the monospace font ("" = load nothing, e.g. if you self-host it)
 fonts_css = "https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
 
