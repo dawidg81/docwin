@@ -1,0 +1,52 @@
+# DocView configuration (TOML). Every setting is optional; the values below are the defaults.
+# Colors that start with # must be quoted. Use docview.yaml instead if you prefer YAML.
+
+# ---- where the documents are ------------------------------------------------
+docs = "docs/"                  # folder with Markdown files, relative to the page
+extensions = ["md", "markdown"] # which files count as documents
+
+# ---- how to find them (tried in this order) ---------------------------------
+# 1. `files`: an explicit list, relative to `docs`. Nothing else is needed when it is set.
+# files = ["introduction.md", "actions/chat.md", "actions/events.md"]
+# 2. `manifest`: a JSON array of paths, relative to `docs`. Set to false to disable.
+manifest = "manifest.json"
+# 3. `scan`: read the web server's directory listing (needs autoindex / directory listing
+#    enabled; GitHub Pages and Neocities do NOT offer it). If true and the manifest is
+#    missing, the viewer falls back to scanning. Set `manifest = false` to scan only.
+scan = true
+scan_depth = 6                  # how many folder levels to descend while scanning
+
+# ---- behaviour ---------------------------------------------------------------
+default = ""                    # document to open first, e.g. "introduction.md" ("" = README/index/first)
+hash = "docs"                   # URL form: page.html#docs/dir/file.md (change if you mount two viewers)
+root_title = "Contents"         # title of the top-level folder listing
+prettify = true                 # "01-my_file.md" -> "My file"
+toc = true                      # table of contents under the selected file
+toc_depth = 4                   # deepest heading level shown in the TOC (1-6)
+highlight = true                # syntax highlighting of fenced code blocks (highlight.js)
+sanitize = false                # clean rendered HTML with DOMPurify (turn on for untrusted docs)
+
+# ---- window ------------------------------------------------------------------
+[window]
+height = "540px"
+min_height = "260px"
+max_width = "980px"
+resizable = true                # drag the bottom-right corner
+
+# ---- look --------------------------------------------------------------------
+[theme]
+primary = "navy"                # title bar, code blocks, borders
+accent = "cyan"                 # text on primary-colored areas
+sidebar = "#ffd9e6"
+paper = "#fffafc"
+ink = "#1a1a2e"
+font_sans = "Verdana, Geneva, sans-serif"
+font_mono = '"Ubuntu Mono", ui-monospace, Consolas, monospace'
+# stylesheet that provides the monospace font ("" = load nothing, e.g. if you self-host it)
+fonts_css = "https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+
+# ---- third-party libraries (loaded only if not already on the page) -----------
+[libs]
+marked = "https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"
+highlight = "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"
+dompurify = "https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js"

@@ -1,0 +1,39 @@
+# DocView configuration (YAML). Same options as docview.toml; all optional.
+# Colors that start with # must be quoted.
+# Copy this file next to your page as docview.yaml (or docview.yml).
+
+docs: docs/
+extensions: [md, markdown]
+
+# Finding the files, in this order: files -> manifest -> scan
+# files:
+#   - introduction.md
+#   - actions/chat.md
+manifest: manifest.json     # false to disable
+scan: true                  # read the server's directory listing (needs autoindex)
+scan_depth: 6
+
+default: ""                 # e.g. introduction.md
+hash: docs
+root_title: Contents
+prettify: true
+toc: true
+toc_depth: 4
+highlight: true
+sanitize: false
+
+window:
+  height: 540px
+  min_height: 260px
+  max_width: 980px
+  resizable: true
+
+theme:
+  primary: navy
+  accent: cyan
+  sidebar: "#ffd9e6"
+  paper: "#fffafc"
+  ink: "#1a1a2e"
+  font_sans: Verdana, Geneva, sans-serif
+  font_mono: '"Ubuntu Mono", ui-monospace, Consolas, monospace'
+  fonts_css: https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap

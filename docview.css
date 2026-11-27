@@ -1,0 +1,153 @@
+/* DocView stylesheet. Colors, fonts and size come from CSS variables,
+   which docview.toml / docview.yaml set for you (theme.*, window.*). */
+
+.dv {
+  --dv-primary: navy;
+  --dv-accent: cyan;
+  --dv-sidebar: #ffd9e6;
+  --dv-paper: #fffafc;
+  --dv-ink: #1a1a2e;
+  --dv-sans: Verdana, Geneva, sans-serif;
+  --dv-mono: "Ubuntu Mono", ui-monospace, Consolas, monospace;
+  --dv-height: 540px;
+  --dv-min-height: 260px;
+  --dv-max-width: 980px;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--dv-max-width);
+  height: var(--dv-height);
+  min-height: var(--dv-min-height);
+  overflow: hidden;
+  margin: 1rem 0;
+  border: 2px solid var(--dv-primary);
+  background: var(--dv-paper);
+  color: var(--dv-ink);
+  font-family: var(--dv-sans);
+  font-size: 14px;
+  box-shadow: 6px 6px 0 var(--dv-primary);
+  box-sizing: border-box;
+}
+.dv *, .dv *::before, .dv *::after { box-sizing: border-box; }
+.dv.dv-resizable { resize: both; }
+
+/* ---------- title bar ---------- */
+.dv-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: .35rem .7rem;
+  background: var(--dv-primary);
+  color: var(--dv-accent);
+  font-weight: bold;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.dv-title { overflow: hidden; text-overflow: ellipsis; }
+.dv-title a { color: inherit; text-decoration: none; }
+.dv-title a:hover { text-decoration: underline; }
+.dv-title .sep { margin: 0 .55em; opacity: .6; }
+
+.dv-body { flex: 1; display: flex; min-height: 0; }
+
+/* ---------- file tree ---------- */
+.dv-tree {
+  flex: none;
+  width: 230px;
+  overflow: auto;
+  padding: .5rem .3rem;
+  background: var(--dv-sidebar);
+  border-right: 2px solid var(--dv-primary);
+}
+.dv-tree ul { list-style: none; margin: 0; padding: 0; }
+.dv-tree ul ul { margin-left: .8rem; padding-left: .4rem; border-left: 1px dotted var(--dv-primary); }
+.dv-tree summary,
+.dv-tree a {
+  display: block;
+  padding: .22rem .5rem;
+  color: var(--dv-primary);
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dv-tree summary { font-weight: bold; user-select: none; }
+.dv-tree summary::marker { content: ""; }
+.dv-tree summary::-webkit-details-marker { display: none; }
+.dv-tree summary::before { content: "\25B8"; display: inline-block; width: 1.1em; }
+.dv-tree details[open] > summary::before { content: "\25BE"; }
+.dv-tree a { padding-left: 1.6rem; }
+.dv-tree summary:hover,
+.dv-tree a:hover { background: rgba(0, 0, 0, .09); }
+.dv-tree a[aria-current="page"],
+.dv-tree summary[aria-current="page"] { background: var(--dv-primary); color: var(--dv-accent); }
+.dv-tree :focus-visible,
+.dv-view :focus-visible { outline: 2px solid var(--dv-primary); outline-offset: -2px; }
+.dv-tree a[aria-current="page"]:focus-visible,
+.dv-tree summary[aria-current="page"]:focus-visible { outline-color: var(--dv-accent); }
+
+/* ---------- table of contents (under the selected file) ---------- */
+.dv-tree .dv-toc { margin-top: .1rem; margin-bottom: .3rem; }
+.dv-tree .dv-toc ul { margin-left: .4rem; padding-left: .3rem; }
+.dv-tree .dv-toc a { padding-left: .5rem; font-size: 12px; font-weight: normal; }
+.dv-tree .dv-toc li:not(.open) > ul { display: none; }
+.dv-tree .dv-toc .has-kids > a::after { content: " \25B8"; }
+.dv-tree .dv-toc .has-kids.open > a::after { content: " \25BE"; }
+.dv-tree .dv-toc a[aria-current="location"] { background: rgba(0, 0, 0, .13); font-weight: bold; }
+
+/* ---------- content ---------- */
+.dv-view {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 1rem 1.4rem 2rem;
+  line-height: 1.6;
+}
+.dv-msg { opacity: .75; }
+
+.dv-dirlist { list-style: none; padding-left: 0; }
+.dv-dirlist li { padding: .15rem 0; }
+.dv-dirlist .dir a { font-weight: bold; }
+.dv-dirlist .dir a::before { content: "\25B8"; display: inline-block; width: 1.1em; }
+.dv-dirlist ul { list-style: none; margin: .1rem 0 .3rem 1.1rem; padding-left: .8rem; border-left: 1px dotted var(--dv-primary); font-size: .92em; }
+
+/* rendered markdown */
+.dv-view > :first-child { margin-top: 0; }
+.dv-view h1, .dv-view h2, .dv-view h3,
+.dv-view h4, .dv-view h5, .dv-view h6 { line-height: 1.25; margin: 1.4em 0 .5em; color: var(--dv-primary); }
+.dv-view h1 { font-size: 1.7em; border-bottom: 2px solid var(--dv-primary); padding-bottom: .2em; }
+.dv-view h2 { font-size: 1.35em; border-bottom: 1px dotted var(--dv-primary); padding-bottom: .15em; }
+.dv-view h3 { font-size: 1.15em; }
+.dv-view p, .dv-view ul, .dv-view ol, .dv-view pre,
+.dv-view blockquote, .dv-view table { margin: 0 0 1em; }
+.dv-view a { color: var(--dv-primary); }
+.dv-view img { max-width: 100%; height: auto; }
+.dv-view code, .dv-view pre { font-family: var(--dv-mono); font-size: 1.08em; }
+.dv-view code { background: rgba(0, 0, 0, .08); padding: .05em .3em; }
+.dv-view pre { background: var(--dv-primary); color: var(--dv-accent); padding: .8rem 1rem; overflow: auto; line-height: 1.4; }
+.dv-view pre code { background: none; padding: 0; color: inherit; }
+.dv-view blockquote { margin-left: 0; padding: .1rem 1rem; border-left: 4px solid var(--dv-primary); background: rgba(0, 0, 0, .05); }
+.dv-view hr { border: 0; border-top: 2px dotted var(--dv-primary); margin: 1.5em 0; }
+.dv-view table { border-collapse: collapse; display: block; overflow-x: auto; }
+.dv-view th, .dv-view td { border: 1px solid var(--dv-primary); padding: .3rem .6rem; }
+.dv-view th { background: var(--dv-sidebar); text-align: left; }
+
+/* syntax highlighting (highlight.js token classes, tuned for dark code blocks) */
+.dv-view .hljs-keyword, .dv-view .hljs-selector-tag, .dv-view .hljs-literal,
+.dv-view .hljs-built_in, .dv-view .hljs-type { color: #ff9ff3; }
+.dv-view .hljs-string, .dv-view .hljs-regexp, .dv-view .hljs-addition { color: #b6ff9e; }
+.dv-view .hljs-number, .dv-view .hljs-symbol, .dv-view .hljs-bullet { color: #ffd479; }
+.dv-view .hljs-title, .dv-view .hljs-function .hljs-title { color: #ffffff; font-weight: bold; }
+.dv-view .hljs-attr, .dv-view .hljs-attribute, .dv-view .hljs-variable,
+.dv-view .hljs-params { color: #9fd0ff; }
+.dv-view .hljs-meta, .dv-view .hljs-doctag { color: #ffb38a; }
+.dv-view .hljs-comment, .dv-view .hljs-quote { color: #7f8fc9; font-style: italic; }
+.dv-view .hljs-deletion { color: #ff8a8a; }
+
+@media (max-width: 600px) {
+  .dv-body { flex-direction: column; }
+  .dv-tree { width: auto; max-height: 38%; border-right: 0; border-bottom: 2px solid var(--dv-primary); }
+  .dv-view { padding: .8rem 1rem 1.5rem; }
+}
